@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Performance & Commission Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            background-color: #f5f7ff;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.1);
+        }
+        h1, h2, h3 {
+            color: var(--primary);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+        }
+        .data-section, .analysis-section {
+            margin-bottom: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+        }
+        tr:nth-child(even) {
+            background-color: #f8faff;
+        }
+        tr:hover {
+            background-color: #f0f4ff;
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        .highlight {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(72, 149, 239, 0.1);
+        }
+        .recommendations {
+            background-color: #f0fff4;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.1);
+        }
+        .summary {
+            background-color: #fff9f0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.1);
+        }
+        .metric-card {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            flex-basis: 30%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.1);
+        }
+        .card h3 {
+            color: var(--secondary);
+            margin-top: 0;
+        }
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        .card-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .commission-level {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 15px;
+            background: linear-gradient(90deg, rgba(67, 97, 238, 0.1) 0%, rgba(255,255,255,1) 100%);
+            border-radius: 8px;
+            align-items: center;
+        }
+        .level-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .progress-container {
+            width: 60%;
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--gradient);
+        }
+        .l1 { width: 17%; }
+        .l2 { width: 2%; }
+        .l3 { width: 1%; }
+        @media (max-width: 768px) {
+            .card {
+                flex-basis: 100%;
+            }
+            .commission-level {
+                flex-direction: column;
+                text-align: center;
+            }
+            .progress-container {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Team Performance & Commission Analysis</h1>
+        
+        <div class="data-section">
+            <h2>📊 Data Overview</h2>
+            
+            <div class="metric-card">
+                <div class="card">
+                    <h3>Team Size</h3>
+                    <div class="card-value">0</div>
+                    <div class="card-label">Total Members</div>
+                </div>
+                <div class="card">
+                    <h3>Team Recharge</h3>
+                    <div class="card-value">KSH 0.00</div>
+                    <div class="card-label">Total Deposits</div>
+                </div>
+                <div class="card">
+                    <h3>Team Withdrawal</h3>
+                    <div class="card-value">KSH 0.00</div>
+                    <div class="card-label">Total Withdrawals</div>
+                </div>
+            </div>
+
+            <h3>📈 Activity Metrics</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>New Team Members</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>First-Time Recharge</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>First-Time Withdrawal</td>
+                    <td>0</td>
+                </tr>
+            </table>
+
+            <h3>💰 Commission Structure</h3>
+            
+            <div class="commission-level">
+                <div>
+                    <span class="level-badge">Level 1</span>
+                    <div>0/0 Registered/Valid Users</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar l1"></div>
+                </div>
+                <div>17% (KSH 0.00)</div>
+            </div>
+            
+            <div class="commission-level">
+                <div>
+                    <span class="level-badge">Level 2</span>
+                    <div>0/0 Registered/Valid Users</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar l2"></div>
+                </div>
+                <div>2% (KSH 0.00)</div>
+            </div>
+            
+            <div class="commission-level">
+                <div>
+                    <span class="level-badge">Level 3</span>
+                    <div>0/0 Registered/Valid Users</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar l3"></div>
+                </div>
+                <div>1% (KSH 0.00)</div>
+            </div>
+        </div>
+
+        <div class="analysis-section">
+            <h2>🔍 Analysis & Insights</h2>
+            
+            <div class="highlight">
+                <h3>1. Commission Structure Explained</h3>
+                <ul>
+                    <li><strong>Multi-level commission system:</strong> Earnings are generated based on team activity across three tiers with visual indicators of percentage differences.</li>
+                    <li><strong>Level 1 (17%):</strong> Direct referrals - highest commission for immediate team members shown in vibrant blue.</li>
+                    <li><strong>Level 2 (2%):</strong> Secondary network - smaller percentage from referrals of referrals with subtle progress indicator.</li>
+                    <li><strong>Level 3 (1%):</strong> Tertiary network - smallest percentage from third-level connections with minimal progress bar.</li>
+                    <li><strong>Visual Calculation:</strong> The gradient-colored progress bars help quickly understand commission proportions at each level.</li>
+                </ul>
+            </div>
+
+            <div class="highlight" style="border-left-color: var(--warning);">
+                <h3>2. Zero Activity Diagnosis</h3>
+                <ul>
+                    <li><strong>New team formation:</strong> The team appears newly created with no members yet (indicated by empty metric cards).</li>
+                    <li><strong>Engagement gap:</strong> The blank activity table suggests no recruitment or onboarding efforts have taken place.</li>
+                    <li><strong>Financial inactivity:</strong> All monetary values show KSH 0.00, highlighting no transactions have occurred.</li>
+                    <li><strong>Platform adoption:</strong> Team members may not understand the system or its benefits (empty first-time metrics).</li>
+                    <li><strong>Trust barriers:</strong> The red warning highlights potential hesitation about making initial transactions.</li>
+                </ul>
+            </div>
+
+            <div class="recommendations">
+                <h3>3. Growth & Revenue Strategies</h3>
+                <ul>
+                    <li><strong>🚀 Recruitment Drive:</strong>
+                        <ul>
+                            <li>Offer sign-up bonuses with visual badges for achievements</li>
+                            <li>Create referral contests with tiered reward levels</li>
+                            <li>Implement gamification with progress tracking</li>
+                        </ul>
+                    </li>
+                    <li><strong>💡 Engagement Boost:</strong>
+                        <ul>
+                            <li>Interactive training sessions with completion certificates</li>
+                            <li>Regular motivational communications with progress charts</li>
+                            <li>Leaderboard showcasing top performers</li>
+                        </ul>
+                    </li>
+                    <li><strong>💰 Financial Incentives:</strong>
+                        <ul>
+                            <li>Visual bonus meter showing "Get 10% extra on first deposit"</li>
+                            <li>Animated progress bars for transaction milestones</li>
+                            <li>Color-coded achievement levels for deposits</li>
+                        </ul>
+                    </li>
+                    <li><strong>🛠 System Enhancements:</strong>
+                        <ul>
+                            <li>Step-by-step animated onboarding guide</li>
+                            <li>Interactive dashboard with real-time commission calculator</li>
+                        </ul>
+                    </li>
+                    <li><strong>📢 Marketing Support:</strong>
+                        <ul>
+                            <li>Colorful, shareable social media templates</li>
+                            <li>Video tutorials explaining the commission structure</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>📋 Structured Summary</h2>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Key Points</th>
+                    <th>Visual Indicator</th>
+                </tr>
+                <tr>
+                    <td>Current Status</td>
+                    <td>No team members or financial activity recorded</td>
+                    <td>🔴 Red metrics</td>
+                </tr>
+                <tr>
+                    <td>Earning Potential</td>
+                    <td>17% (L1), 2% (L2), 1% (L3) commission structure</td>
+                    <td>📊 Gradient progress bars</td>
+                </tr>
+                <tr>
+                    <td>Primary Challenges</td>
+                    <td>Team recruitment, user activation, transaction initiation</td>
+                    <td>⚠️ Warning highlights</td>
+                </tr>
+                <tr>
+                    <td>Recommended Actions</td>
+                    <td>Focus on member acquisition, activation incentives, and education</td>
+                    <td>✅ Green recommendation section</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
